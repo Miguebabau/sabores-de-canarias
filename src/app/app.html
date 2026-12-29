@@ -1,0 +1,15 @@
+<app-header [favorites]="onlyFavorites()" (navigate)="showGallery($event)" />
+<main>
+  <section class="hero" aria-labelledby="welcome">
+    <img src="images/papas.webp" alt="Papas arrugadas con mojo rojo" fetchpriority="high" />
+    <div class="wrap">
+      <h1 id="welcome">Sabores de Canarias</h1>
+      <p>Descubre el sabor de nuestras islas</p>
+      <a class="explore" href="#recetas" (click)="showGallery(false)"
+        >Explorar recetas <span aria-hidden="true">↓</span></a
+      >
+    </div>
+  </section>
+  <app-gallery [(onlyFavorites)]="onlyFavorites" [reset]="reset()" />
+</main>
+<app-footer />

@@ -1,0 +1,40 @@
+<section class="wrap gallery" id="recetas" aria-labelledby="gallery-title" tabindex="-1">
+  <div class="heading">
+    <h2 id="gallery-title">{{ onlyFavorites() ? 'Mis favoritas' : 'Recetario' }}</h2>
+    <span role="status"
+      >{{ results().length }} {{ results().length === 1 ? 'receta' : 'recetas' }}</span
+    >
+    @if (query() || category() || onlyFavorites()) {
+      <button class="reset" (click)="clear()">Restablecer filtros</button>
+    }
+  </div>
+  <app-recipe-filter [(query)]="query" [(category)]="category" />
+  @if (favorites.saveError()) {
+    <p role="alert">El navegador no ha podido guardar los favoritos para la próxima visita.</p>
+  }
+  <div class="grid">
+    @for (recipe of results(); track recipe.id) {
+      <app-recipe-card [recipe]="recipe" (open)="selected.set(recipe)" />
+    } @empty {
+      <div class="empty">
+        <h3>
+          {{
+            onlyFavorites() && !query() && !category()
+              ? 'Aún no tienes favoritas'
+              : 'No hay recetas que coincidan'
+          }}
+        </h3>
+        <p>
+          {{
+            onlyFavorites() && !query() && !category()
+              ? 'Pulsa el corazón de una receta para guardarla aquí.'
+              : 'Prueba con otro ingrediente o cambia la categoría.'
+          }}
+        </p>
+      </div>
+    }
+  </div>
+</section>
+@if (selected(); as recipe) {
+  <app-recipe-detail [recipe]="recipe" [recipes]="results()" (closed)="selected.set(null)" />
+}

@@ -1,0 +1,71 @@
+<dialog #detail class="detail" aria-labelledby="detail-title" (close)="closed.emit()">
+  <button class="close" aria-label="Cerrar receta" autofocus (click)="detail.close()">×</button>
+  <button
+    class="zoom"
+    (click)="enlarge()"
+    aria-label="Ampliar imagen"
+    [attr.aria-description]="recipe().alt"
+  >
+    <img [src]="recipe().image" [alt]="recipe().alt" />
+    <span>⤢ Ampliar imagen</span>
+  </button>
+  <div class="content">
+    <span class="category">{{ recipe().category }} · {{ recipe().origin }}</span>
+    <h2 id="detail-title">{{ recipe().name }}</h2>
+    <p>{{ recipe().description }}</p>
+    <p class="meta">
+      {{ recipe().minutes }} min · Dificultad {{ recipe().difficulty.toLowerCase() }}
+    </p>
+    <div class="portions">
+      <h3>Ingredientes</h3>
+      <div role="group" aria-label="Comensales">
+        <button
+          aria-label="Restar comensal"
+          [disabled]="servings() === 1"
+          (click)="changeServings(-1)"
+        >
+          −
+        </button>
+        <output>{{ servings() }} {{ servings() === 1 ? 'comensal' : 'comensales' }}</output>
+        <button
+          aria-label="Añadir comensal"
+          [disabled]="servings() === 12"
+          (click)="changeServings(1)"
+        >
+          +
+        </button>
+      </div>
+    </div>
+    <ul class="ingredients">
+      @for (item of recipe().ingredients; track item.name) {
+        <li>
+          <span>{{ item.name }}</span
+          ><strong>{{ quantity(item) }} {{ item.unit }}</strong>
+        </li>
+      }
+    </ul>
+    <h3>Elaboración</h3>
+    <ol>
+      @for (step of recipe().steps; track $index) {
+        <li>{{ step }}</li>
+      }
+    </ol>
+    <aside>
+      <strong>Consejo del chef</strong>
+      <p>{{ recipe().tip }}</p>
+    </aside>
+  </div>
+</dialog>
+<dialog #viewer class="viewer" aria-label="Imágenes de las recetas" (keydown)="onKey($event)">
+  <button class="close" aria-label="Cerrar imagen" autofocus (click)="viewer.close()">×</button>
+  <figure>
+    <img [src]="photo().image" [alt]="photo().alt" />
+    <figcaption aria-live="polite">
+      {{ photo().name }} · {{ index() + 1 }} / {{ recipes().length }}
+    </figcaption>
+  </figure>
+  @if (recipes().length > 1) {
+    <button class="previous" aria-label="Imagen anterior" (click)="move(-1)">‹</button>
+    <button class="next" aria-label="Imagen siguiente" (click)="move(1)">›</button>
+  }
+</dialog>
