@@ -25,7 +25,9 @@ npm.cmd audit
 
 La prueba de navegador utiliza Playwright y Chrome instalado en Windows. Ejecuta primero la compilación. La salida de producción se encuentra en `dist/sabores-de-canarias/browser`.
 
-El constructor de angular-cli-ghpages está registrado en `angular.json`. Para una publicación futura en GitHub Pages, la ruta base debe coincidir con el nombre del repositorio. La aplicación se ha probado localmente.
+La aplicación está publicada en GitHub Pages mediante angular-cli-ghpages, utilizando la ruta base `/sabores-de-canarias/`.
+
+Aplicación disponible en: [https://miguebabau.github.io/sabores-de-canarias/](https://miguebabau.github.io/sabores-de-canarias/)
 
 ## Organización
 
